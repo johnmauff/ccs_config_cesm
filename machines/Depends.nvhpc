@@ -282,6 +282,7 @@ zm_momtran_tendency_diagnostics.o \
 cloud_particle_sedimentation_diagnostics.o \
 surface_coupling_diagnostics.o \
 convect_shallow_diagnostics.o \
+convect_shallow_diagnostics_after_convective_evaporation.o \
 gravity_wave_drag_common_diagnostics.o \
 gravity_wave_drag_orographic_diagnostics.o \
 sima_state_diagnostics.o \
