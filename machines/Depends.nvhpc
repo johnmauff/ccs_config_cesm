@@ -337,7 +337,7 @@ GPU_OBJS := $(PUMAS_OBJS) $(RRTMGP_OBJS) $(CLUBB_OBJS) $(GPU_SCHEME_OBJS) $(CCPP
 # 10/2025: Use -MllvmO0 as a temporary workaround for the CAM restart BFB issue
 # seen with nvhpc/25.9. Remove this once the NVHPC bug is fixed and the linked
 # issue documenting the workaround has been resolved. -Mnofma is repeated
-# after -fast/-fastsse so they cannot turn FMA back on. No -Mfprelaxed: relaxed
+# after -fast so it cannot turn FMA back on. No -Mfprelaxed: relaxed
 # (approximate) div/sqrt on the host breaks CPU/GPU bit-for-bit agreement and
 # replay of captured scheme calls.
 ifeq ($(DEBUG),FALSE)
@@ -351,9 +351,12 @@ ifeq ($(DEBUG),FALSE)
 	  $(FC) -c $(INCLDIR) $(INCS) $(FFLAGS) $(FREEFLAGS) -O3 -fast -Mnofma -MllvmO0 $(ACC_OFF_FLAG) $<
 #  $(SHR_RANDNUM_C_OBJS): %.o: %.c
 #	  $(CC) -c $(INCLDIR) $(INCS) $(CFLAGS) -O3 -fast $<
-  $(PUMAS_OBJS): %.o: %.F90
-	  $(FC) -c $(INCLDIR) $(INCS) $(FFLAGS) $(FREEFLAGS) -O3 -fastsse -Mnofma -Mflushz -MllvmO0 $(OPENACC_GPU_FLAGS) $<
-  GPU_PLAIN_OBJS := $(filter-out $(PUMAS_OBJS),$(GPU_OBJS))
+  # No extra optimization for GPU_OBJS (PUMAS included): -O3 -fastsse let the
+  # host use vectorized math routines that round differently from the GPU
+  # (math_uniform matches the scalar ones), so the optimized cam5 CPU and GPU
+  # runs differed by ulps in PUMAS ice tendencies (found by GPU and CPU
+  # replays of an optimized CPU capture, 2026-12-01).
+  GPU_PLAIN_OBJS := $(GPU_OBJS)
 
 ifeq ($(COMP_NAME),mpaso)
   # mpas ocean files need gpuflags
