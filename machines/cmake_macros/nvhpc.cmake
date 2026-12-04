@@ -23,6 +23,11 @@ endif()
 # below). math_uniform makes the GPU's math intrinsics match the host's
 # default (-Knoieee) routines, so CPU and GPU runs agree bit for bit. Which
 # files get -acc is decided only in Depends.nvhpc; everything else -noacc.
+# -Mnoflushz: keep subnormals on the host, as the GPU always does for double
+# precision (CUDA flush-to-zero is single precision only, so -gpu=flushz
+# cannot match -Mflushz). With -Mflushz a subnormal intermediate (e.g. a sum
+# of two ~1e-308 tendencies) is 0 on the CPU and not on the GPU, and the
+# result can differ by a normal-sized amount.
 string(APPEND CFLAGS " -Mnofma -Knoieee")
 string(APPEND FFLAGS " -Mnofma")
 
@@ -30,8 +35,8 @@ string(APPEND CPPDEFS " -DFORTRANUNDERSCORE -DNO_SHR_VMATH -DNO_R16 -DCPRNVIDIA 
 
 set(CXX_LINKER "CXX")
 set(FC_AUTO_R8 "-r8")
-string(APPEND FFLAGS " -i4 -gopt -time -Mextend -byteswapio -Mflushz -Knoieee")
-string(APPEND CXXFLAGS " -Mflushz -Knoieee")
+string(APPEND FFLAGS " -i4 -gopt -time -Mextend -byteswapio -Mnoflushz -Knoieee")
+string(APPEND CXXFLAGS " -Mnoflushz -Knoieee")
 if (COMP_NAME IN_LIST "datm;dlnd;drof;dwav;dice;docn")
   string(APPEND FFLAGS " -Mnovect")
 endif()
