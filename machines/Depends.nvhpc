@@ -345,7 +345,9 @@ HISTORY_GPU_OBJS := hist_buffer.o
 # restart writes; compiled -noacc they would do nothing.
 REGISTRY_GPU_OBJS := physics_types.o
 # orbital_data: "update device" of coszrs_rad after it is computed each step.
-HOST_GPU_OBJS := orbital_data.o
+# cam_gpu_mem_pool: optional CUDA memory pool release threshold (no directives;
+# compiled with OpenACC so that its _OPENACC code exists in GPU builds only).
+HOST_GPU_OBJS := orbital_data.o cam_gpu_mem_pool.o
 GPU_OBJS := $(PUMAS_OBJS) $(RRTMGP_OBJS) $(CLUBB_OBJS) $(GPU_SCHEME_OBJS) $(TEMPO_OBJS) \
   $(CCPP_GPU_CAP_OBJS) \
   $(HISTORY_GPU_OBJS) $(REGISTRY_GPU_OBJS) $(HOST_GPU_OBJS)
