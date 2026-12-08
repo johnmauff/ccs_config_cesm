@@ -298,7 +298,8 @@ mmm_physics_compat.o \
 cldfra_xu_randall.o \
 sf_mynn_diagnostics.o \
 bl_mynn_diagnostics.o \
-bl_gwdo_diagnostics.o
+bl_gwdo_diagnostics.o \
+cu_ntiedtke_diagnostics.o
 
 # TEMPO microphysics (convection_permitting): the TEMPO submodule's device
 # modules (module data, column microphysics as acc routines, the device column
@@ -327,6 +328,13 @@ sf_mynn_compat.o \
 bl_mynn_compat.o \
 bl_gwdo.o \
 bl_gwdo_compat.o
+
+# nTiedtke cumulus (convection_permitting, gpu-port-mmm-ntiedtke): column kernel in
+# cu_ntiedtke_run (one thread per column), cumastrn call tree acc routine seq, persistent
+# device workspace (cu_ntiedtke_workspace); the wrapper's data region and kernels.
+NTIEDTKE_OBJS=\
+cu_ntiedtke.o \
+cu_ntiedtke_compat.o
 
 # Generated CCPP caps: every *_cap.F90 in $(EXEROOT)/atm/obj/ccpp (cam_ccpp_cap,
 # <suite>_cap, ccpp_<suite>_cap), found by wildcard -- the caps are generated
@@ -366,7 +374,7 @@ REGISTRY_GPU_OBJS := physics_types.o
 # cam_gpu_mem_pool: optional CUDA memory pool release threshold (no directives;
 # compiled with OpenACC so that its _OPENACC code exists in GPU builds only).
 HOST_GPU_OBJS := orbital_data.o cam_gpu_mem_pool.o
-GPU_OBJS := $(PUMAS_OBJS) $(RRTMGP_OBJS) $(CLUBB_OBJS) $(GPU_SCHEME_OBJS) $(TEMPO_OBJS) $(MYNN_OBJS) \
+GPU_OBJS := $(PUMAS_OBJS) $(RRTMGP_OBJS) $(CLUBB_OBJS) $(GPU_SCHEME_OBJS) $(TEMPO_OBJS) $(MYNN_OBJS) $(NTIEDTKE_OBJS) \
   $(CCPP_GPU_CAP_OBJS) \
   $(HISTORY_GPU_OBJS) $(REGISTRY_GPU_OBJS) $(HOST_GPU_OBJS)
 
