@@ -279,6 +279,7 @@ tropopause_diagnostics.o \
 zm_convr_tendency_diagnostics.o \
 zm_evap_tendency_diagnostics.o \
 zm_momtran_tendency_diagnostics.o \
+zm_tendency_diagnostics.o \
 cloud_particle_sedimentation_diagnostics.o \
 surface_coupling_diagnostics.o \
 convect_shallow_diagnostics.o \
@@ -296,6 +297,8 @@ rrtmgp_diagnostics.o \
 atmos_phys_interp_utils.o \
 mmm_physics_compat.o \
 cldfra_xu_randall.o \
+cldfra_xu_randall_diagnostics.o \
+mp_tempo_diagnostics.o \
 sf_mynn_diagnostics.o \
 bl_mynn_diagnostics.o \
 bl_gwdo_diagnostics.o \
