@@ -433,4 +433,4 @@ $(GPU_PLAIN_OBJS): %.o: %.F90
 # and confirmed dead: it never fires, because Make never routes MPAS's
 # compile through this file's rules in the first place. See
 # cime/CIME/Tools/Makefile's own "libmpas:" rule for the real fix location
-# (MPAS_DYCORE_GPU_OFFLOAD is threaded through FFLAGS there instead).
+# (OPENACC_GPU_FLAGS is threaded through FFLAGS there instead).
