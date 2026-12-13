@@ -376,7 +376,14 @@ REGISTRY_GPU_OBJS := physics_types.o
 # orbital_data: "update device" of coszrs_rad after it is computed each step.
 # cam_gpu_mem_pool: optional CUDA memory pool release threshold (no directives;
 # compiled with OpenACC so that its _OPENACC code exists in GPU builds only).
-HOST_GPU_OBJS := orbital_data.o cam_gpu_mem_pool.o
+# dycore_state_sync: "update device/self" of the device-resident physics state
+# that the dynamics-physics coupling writes on the host (SE, MPAS).
+# dyn_coupling_impl, dyn_procedures: the MPAS dynamics-physics coupling runs on
+# the device (its kernels, and the "routine seq" formulas they call).
+# dyn_mpas_subdriver: the edge-wind kernel of the physics-dynamics coupling.
+# tracer_data: prescribed tracer interpolation on the device (gpu-trcdata-interp).
+HOST_GPU_OBJS := orbital_data.o cam_gpu_mem_pool.o dycore_state_sync.o \
+  dyn_coupling_impl.o dyn_procedures.o dyn_mpas_subdriver.o tracer_data.o
 GPU_OBJS := $(PUMAS_OBJS) $(RRTMGP_OBJS) $(CLUBB_OBJS) $(GPU_SCHEME_OBJS) $(TEMPO_OBJS) $(MYNN_OBJS) $(NTIEDTKE_OBJS) \
   $(CCPP_GPU_CAP_OBJS) \
   $(HISTORY_GPU_OBJS) $(REGISTRY_GPU_OBJS) $(HOST_GPU_OBJS)
