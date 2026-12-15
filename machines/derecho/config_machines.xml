@@ -101,14 +101,23 @@
       <modules mpilib="!mpi-serial" DEBUG="FALSE">
         <command name="load">netcdf-mpi/4.9.3</command>
         <command name="load">parallel-netcdf/1.14.1</command>
-        <command name="load">parallelio/2.6.8</command>
         <command name="load">esmf-mpi/8.9.1</command>
       </modules>
       <modules mpilib="!mpi-serial" DEBUG="TRUE">
         <command name="load">netcdf-mpi/4.9.3-debug</command>
         <command name="load">parallel-netcdf/1.14.1-debug</command>
-        <command name="load">parallelio/2.6.8-debug</command>
         <command name="load">esmf-mpi/8.9.1-debug</command>
+      </modules>
+      <!-- GPU cases build PIO from libraries/parallelio (pio2_6_8 plus the
+           packed pio_swapm exchange): Cray MPICH with
+           MPICH_GPU_SUPPORT_ENABLED=1 moves PIO's many-block derived types
+           ~50-70x slower than packed buffers (gpu-history-close-io).
+           Without PIO_VERSION_MAJOR from the module, CIME builds PIO. -->
+      <modules mpilib="!mpi-serial" DEBUG="FALSE" gpu_type="none">
+        <command name="load">parallelio/2.6.8</command>
+      </modules>
+      <modules mpilib="!mpi-serial" DEBUG="TRUE" gpu_type="none">
+        <command name="load">parallelio/2.6.8-debug</command>
       </modules>
 
     </module_system>
