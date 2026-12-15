@@ -52,6 +52,11 @@
   <entry id="PIO_REARRANGER_ATM">
     <values>
       <value compset="DATM">1</value>
+      <!-- MPAS: box. Each rank's cells are scattered in the file's global
+           cell order, so subset gives each I/O task ~300k tiny file writes
+           (120 km, 9-step h1: box 14.4 s vs subset 27.3 s on 512 CPU ranks,
+           24.5 s vs 77.6 s on one GPU node); output is identical. -->
+      <value grid="a%mpasa">1</value>
     </values>
   </entry>
 
