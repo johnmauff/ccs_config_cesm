@@ -316,6 +316,11 @@ module_mp_tempo_aerosols.o \
 module_mp_tempo_main.o \
 module_mp_tempo_driver.o \
 mp_tempo.o
+# TEMPO's stage kernels (tempo_run_device) at most 128 registers per thread, GPU builds
+# only: with one 32-lane warp per block, 255 registers cap an SM at 8 warps. Wet capture
+# c36n replay, rank 0: 186.2 -> 163.3 ms per call, bit-for-bit (2026-12-16).
+TEMPO_GPU_REG_FLAGS = $(if $(findstring -acc,$(OPENACC_GPU_FLAGS)),-gpu=maxregcount:128)
+$(TEMPO_OBJS): GPU_OBJ_EXTRA_FLAGS = $(TEMPO_GPU_REG_FLAGS)
 
 # MYNN surface layer and PBL, orographic drag (convection_permitting): the
 # MMM-physics submodule's device code (sf_mynn: column kernels, psi tables on the
@@ -426,11 +431,13 @@ endif
 
 # GPU_OBJS get -acc in DEBUG builds too (needed for real device residency in
 # DEBUG CPU-vs-GPU comparisons); this rule adds no optimization flags on top
-# of $(FFLAGS). OPENACC_GPU_FLAGS is -noacc on a non-GPU case. $(CONTIGUOUS_FLAG)
+# of $(FFLAGS). OPENACC_GPU_FLAGS is -noacc on a non-GPU case. GPU_OBJ_EXTRA_FLAGS:
+# per-object additions (TEMPO's register cap). $(CONTIGUOUS_FLAG)
 # is carried over from Tools/Makefile's generic .F90.o rule (coords_1d.F90
 # and others need the USE_CONTIGUOUS macro).
 $(GPU_PLAIN_OBJS): %.o: %.F90
-	$(FC) -c $(INCLDIR) $(INCS) $(FFLAGS) $(FREEFLAGS) $(CONTIGUOUS_FLAG) $(OPENACC_GPU_FLAGS) $<
+	$(FC) -c $(INCLDIR) $(INCS) $(FFLAGS) $(FREEFLAGS) $(CONTIGUOUS_FLAG) $(OPENACC_GPU_FLAGS) \
+	  $(GPU_OBJ_EXTRA_FLAGS) $<
 
 # NOTE: MPAS's own dycore .F files are NOT built through this Makefile at
 # all -- they go through a completely separate recursive sub-make
