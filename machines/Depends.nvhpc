@@ -307,7 +307,9 @@ beljaars_drag_interstitials.o \
 pumas_downstream_exports.o \
 park_macrophysics_save_concld.o \
 park_macrophysics_interstitials.o \
-park_macrophysics_detrain.o
+park_macrophysics_detrain.o \
+park_macrophysics.o \
+compute_cloud_fraction_two_moment.o
 
 # TEMPO microphysics (convection_permitting): the TEMPO submodule's device
 # modules (module data, column microphysics as acc routines, the device column
