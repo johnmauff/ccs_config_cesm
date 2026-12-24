@@ -309,7 +309,8 @@ park_macrophysics_save_concld.o \
 park_macrophysics_interstitials.o \
 park_macrophysics_detrain.o \
 park_macrophysics.o \
-compute_cloud_fraction_two_moment.o
+compute_cloud_fraction_two_moment.o \
+gravity_wave_drag_convection.o
 
 # TEMPO microphysics (convection_permitting): the TEMPO submodule's device
 # modules (module data, column microphysics as acc routines, the device column
