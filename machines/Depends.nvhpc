@@ -302,7 +302,12 @@ mp_tempo_diagnostics.o \
 sf_mynn_diagnostics.o \
 bl_mynn_diagnostics.o \
 bl_gwdo_diagnostics.o \
-cu_ntiedtke_diagnostics.o
+cu_ntiedtke_diagnostics.o \
+beljaars_drag_interstitials.o \
+pumas_downstream_exports.o \
+park_macrophysics_save_concld.o \
+park_macrophysics_interstitials.o \
+park_macrophysics_detrain.o
 
 # TEMPO microphysics (convection_permitting): the TEMPO submodule's device
 # modules (module data, column microphysics as acc routines, the device column
