@@ -258,6 +258,7 @@ scale_subgrid_vertical_velocity.o \
 dust_default_radii.o \
 compute_total_precipitation_rate.o \
 atmos_phys_pbl_utils.o \
+atmos_phys_erfc.o \
 tropopause_find.o \
 zm_conv_evap.o \
 compute_cloud_fraction.o \
@@ -291,6 +292,7 @@ gravity_wave_drag_frontogenesis_diagnostics.o \
 gravity_wave_drag_moving_mountain_diagnostics.o \
 gravity_wave_drag_ridge_beta_diagnostics.o \
 bretherton_park_diff_diagnostics.o \
+uw_convect_shallow_diagnostics.o \
 sima_state_diagnostics.o \
 cloud_water_paths_diagnostics.o \
 aerosol_optics_diagnostics.o \
@@ -323,7 +325,8 @@ eddy_diff.o \
 bretherton_park_diff.o \
 compute_relative_humidity.o \
 save_core_tend_from_convect_deep.o \
-mcsp.o
+mcsp.o \
+uw_convect_shallow.o
 
 # TEMPO microphysics (convection_permitting): the TEMPO submodule's device
 # modules (module data, column microphysics as acc routines, the device column
@@ -342,6 +345,16 @@ mp_tempo.o
 # c36n replay, rank 0: 186.2 -> 163.3 ms per call, bit-for-bit (2026-12-16).
 TEMPO_GPU_REG_FLAGS = $(if $(findstring -acc,$(OPENACC_GPU_FLAGS)),-gpu=maxregcount:128)
 $(TEMPO_OBJS): GPU_OBJ_EXTRA_FLAGS = $(TEMPO_GPU_REG_FLAGS)
+
+# UW shallow convection: GPU builds compile uw_convect_shallow at -O0 (the later -O0
+# overrides FFLAGS' -O). nvfortran 25.9 -O device code miscompiles its 3,000-line
+# column kernel: a loop index taken as 0 in the loop's tests, and two loops' shared
+# trip count read from a register that is only set on the 'go to 333' paths (PTX of
+# the -gpu=keep replay build, 2026-12-26). The -O0 device code is bit-for-bit with
+# the -O CPU build (c41n replay); the source is written in the host's division order.
+# CPU builds keep -O. Remove once the kernel is split into phases or nvfortran is fixed.
+UW_SHCU_GPU_OPT_FLAGS = $(if $(findstring -acc,$(OPENACC_GPU_FLAGS)),-O0)
+uw_convect_shallow.o: GPU_OBJ_EXTRA_FLAGS = $(UW_SHCU_GPU_OPT_FLAGS)
 
 # MYNN surface layer and PBL, orographic drag (convection_permitting): the
 # MMM-physics submodule's device code (sf_mynn: column kernels, psi tables on the
