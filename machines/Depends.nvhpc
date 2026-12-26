@@ -286,6 +286,11 @@ convect_shallow_diagnostics.o \
 convect_shallow_diagnostics_after_convective_evaporation.o \
 gravity_wave_drag_common_diagnostics.o \
 gravity_wave_drag_orographic_diagnostics.o \
+gravity_wave_drag_convection_deep_diagnostics.o \
+gravity_wave_drag_frontogenesis_diagnostics.o \
+gravity_wave_drag_moving_mountain_diagnostics.o \
+gravity_wave_drag_ridge_beta_diagnostics.o \
+bretherton_park_diff_diagnostics.o \
 sima_state_diagnostics.o \
 cloud_water_paths_diagnostics.o \
 aerosol_optics_diagnostics.o \
@@ -310,7 +315,15 @@ park_macrophysics_interstitials.o \
 park_macrophysics_detrain.o \
 park_macrophysics.o \
 compute_cloud_fraction_two_moment.o \
-gravity_wave_drag_convection.o
+gravity_wave_drag_convection.o \
+gravity_wave_drag_frontogenesis.o \
+gravity_wave_drag_moving_mountain.o \
+gravity_wave_drag_ridge.o \
+eddy_diff.o \
+bretherton_park_diff.o \
+compute_relative_humidity.o \
+save_core_tend_from_convect_deep.o \
+mcsp.o
 
 # TEMPO microphysics (convection_permitting): the TEMPO submodule's device
 # modules (module data, column microphysics as acc routines, the device column
