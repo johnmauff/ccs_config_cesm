@@ -212,6 +212,8 @@ rrtmgp_lw_aerosols.o \
 rrtmgp_lw_calculate_fluxes.o \
 rrtmgp_sw_aerosols.o \
 rrtmgp_post.o \
+rrtmgp_sw_post.o \
+rrtmgp_free_objects.o \
 rrtmgp_sw_calculate_fluxes.o \
 rrtmgp_sw_solar_var.o \
 rrtmgp_lw_gas_optics_pre.o \
