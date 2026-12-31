@@ -328,7 +328,16 @@ bretherton_park_diff.o \
 compute_relative_humidity.o \
 save_core_tend_from_convect_deep.o \
 mcsp.o \
-uw_convect_shallow.o
+uw_convect_shallow.o \
+nucleate_ice.o \
+nucleate_ice_ccpp.o \
+ndrop_bam.o \
+ndrop_bam_ccpp.o
+# nucleate_ice_ccpp: device column loop (BAM / no aerosol model); the aerosol
+# objects run on the host and read the host constituents, which the scheme
+# updates itself (update self ... if_present). ndrop_bam: device activation and
+# CCN kernels; the aerosol mass mixing ratios are read from the device
+# constituents (located once through the aerosol objects).
 
 # TEMPO microphysics (convection_permitting): the TEMPO submodule's device
 # modules (module data, column microphysics as acc routines, the device column
