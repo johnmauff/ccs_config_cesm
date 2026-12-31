@@ -151,7 +151,9 @@
     <environment_variables gpu_type="!none">
       <env name="NCAR_LIBS_CUDA">-lcuda -lcudart</env>
       <env name="MPICH_GPU_SUPPORT_ENABLED">1</env>
-      <env name="MPICH_GPU_IPC_ENABLED">0</env>
+      <!-- 1: intranode GPU-aware MPI copies GPU to GPU; 0 stages every
+           message through host memory (MPAS 60 km, 4 ranks: halo 11.3 -> 3.3 s/day) -->
+      <env name="MPICH_GPU_IPC_ENABLED">1</env>
       <env name="MPICH_GPU_MANAGED_MEMORY_SUPPORT_ENABLED">0</env>
     </environment_variables>
 </machine>
